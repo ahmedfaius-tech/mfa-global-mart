@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="MFA Global Mart — shop products across Bangladesh.">
+<title>MFA Global Mart | Online Store</title>
+<style>
+:root{--navy:#142b45;--blue:#214d72;--orange:#f28c28;--ink:#182230;--muted:#687789;--bg:#f5f7fa;--line:#e4e9ef;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:11px 15px;background:var(--navy);color:#fff;font-weight:700}
+button.secondary{background:#eaf0f6;color:var(--navy)}button.orange{background:var(--orange);color:#241506}button.danger{background:#a83232}
+a{color:inherit;text-decoration:none}.top{background:var(--navy);color:#fff;padding:10px 5%;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{max-width:1200px;margin:auto;padding:16px 20px;display:flex;align-items:center;gap:18px}
+.brand{font-weight:900;font-size:22px;color:var(--navy);white-space:nowrap}.brand span{color:var(--orange)}.search{flex:1;display:flex;gap:8px}.search input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px}
+.nav-actions{display:flex;gap:8px;align-items:center}.nav-actions button{padding:10px 12px}.wrap{max-width:1200px;margin:auto;padding:24px 20px}
+.hero{background:linear-gradient(120deg,#142b45,#285779);border-radius:18px;color:#fff;padding:42px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px}.hero p{color:#e1eaf2;line-height:1.6}.hero-art{font-size:100px;text-align:center}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:28px 0 15px;gap:12px}.section-head h2{margin:0;color:var(--navy)}
+.categories{display:flex;gap:9px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#fff;color:var(--navy);padding:9px 13px;border-radius:30px}.chip.active{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}.card img{width:100%;height:190px;object-fit:cover;background:#edf1f5}.card-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}.card h3{margin:0;font-size:16px}.muted{color:var(--muted);font-size:13px}.price{font-weight:900;color:var(--navy);font-size:19px}.card-actions{display:flex;gap:8px;margin-top:auto}.card-actions button{flex:1;padding:10px 8px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px}.hidden{display:none!important}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.field label{font-size:13px;font-weight:700;color:#405064}.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #d9e0e8;border-radius:8px;background:#fff}.field textarea{min-height:75px}
+.modal-back{position:fixed;inset:0;background:#101c2bcc;z-index:20;display:flex;align-items:center;justify-content:center;padding:15px}.modal{background:#fff;border-radius:16px;padding:22px;width:min(620px,100%);max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal-head h2{margin:0;color:var(--navy)}
+.cart-row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.qty{display:flex;gap:7px;align-items:center}.qty button{padding:5px 10px}.total{font-size:21px;font-weight:900;text-align:right;margin:16px 0}
+footer{background:var(--navy);color:#eaf1f7;margin-top:50px;padding:28px 20px;text-align:center}.notice{padding:12px;border-radius:9px;background:#fff7e9;color:#70430c;font-size:13px;line-height:1.5}.status{font-size:13px;color:var(--muted);margin-top:8px}.admin-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{flex-wrap:wrap}.search{order:3;flex-basis:100%}.hero{grid-template-columns:1fr;padding:28px}.hero-art{display:none}}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:9px}.card img{height:130px}.card-body{padding:10px}.card h3{font-size:14px}.card-actions{flex-direction:column}.wrap{padding:17px 12px}.nav{padding:12px}.brand{font-size:18px}.nav-actions button{font-size:12px;padding:9px}.two{grid-template-columns:1fr}.admin-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><span id="topline">All Bangladesh delivery • Shop with confidence</span><span>WhatsApp: 01517834156</span></div>
+<header><div class="nav">
+<a class="brand" href="#" onclick="goHome()">MFA <span>GLOBAL MART</span></a>
+<div class="search"><input id="search" placeholder="Search products / পণ্য খুঁজুন"><button onclick="renderProducts()">Search</button></div>
+<div class="nav-actions"><button class="secondary" onclick="openAccount()" id="accountBtn">Login</button><button class="orange" onclick="openCart()">Cart <span id="cartCount">0</span></button></div>
+</div></header>
+<main class="wrap">
+<section class="hero" id="homeHero"><div><div style="color:#ffc17e;font-weight:700;letter-spacing:2px">WELCOME TO MFA GLOBAL MART</div><h1>Shop Smart.<br>Live Better.</h1><p>Discover everyday essentials, gadgets, fashion and more — all in one place. সারা বাংলাদেশে পণ্য অর্ডার করুন সহজেই।</p><button class="orange" onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">Explore Products / পণ্য দেখুন</button></div><div class="hero-art">🛍️</div></section>
+<div class="section-head"><h2>Shop by Category / ক্যাটাগরি</h2></div><div class="categories" id="categories"></div>
+<section id="productsSection"><div class="section-head"><h2>Featured Products / পণ্যসমূহ</h2><span class="muted" id="productCount"></span></div><div class="grid" id="products"></div></section>
+<section class="panel"><div class="section-head" style="margin-top:0"><h2>About Us / আমাদের সম্পর্কে</h2></div><p class="muted">MFA Global Mart is an online shopping destination for useful products across Bangladesh. We aim to make shopping simple, convenient and trustworthy.</p><p class="muted">MFA Global Mart একটি অনলাইন শপিং প্ল্যাটফর্ম। সারা বাংলাদেশে সহজ ও সুবিধাজনক কেনাকাটার জন্য আমাদের সঙ্গে থাকুন।</p><p><b>Contact:</b> WhatsApp 01517834156</p></section>
+<section class="panel"><h2 style="color:var(--navy)">My Orders / আমার অর্ডার</h2><p class="muted">Sign in to view your order history. Orders submitted through WhatsApp are confirmed by the store team.</p><div id="myOrders"></div></section>
+<section class="panel hidden" id="adminPanel"><div class="section-head" style="margin-top:0"><h2>Admin Dashboard</h2><span class="muted">Store management</span></div>
+<div class="notice">Admin access is restricted to the Firebase user UID configured in this website. Add your own UID in the CONFIG section before publishing.</div>
+<h3>Add / Update Product</h3><div class="two">
+<div class="field"><label>Product name</label><input id="pName" placeholder="Product name"></div><div class="field"><label>Price (BDT)</label><input id="pPrice" type="number" min="0" placeholder="1250"></div>
+<div class="field"><label>Category</label><input id="pCategory" placeholder="Electronics"></div><div class="field"><label>Image URL (https)</label><input id="pImage" placeholder="https://..."></div>
+</div><div class="field"><label>Description</label><textarea id="pDesc"></textarea></div><button onclick="saveProduct()">Save Product</button>
+<h3>Recent Orders</h3><div id="adminOrders" class="muted">Sign in as admin to load orders.</div>
+</section>
+</main>
+<footer><b>MFA GLOBAL MART</b><p>Shop Smart. Live Better.</p><small>© <span id="year"></span> MFA Global Mart. All rights reserved.</small></footer>
+
+<div class="modal-back hidden" id="modalBack" onclick="backdropClose(event)"><div class="modal" id="modal">
+<div class="modal-head"><h2 id="modalTitle">Your Account</h2><button class="secondary" onclick="closeModal()">✕</button></div><div id="modalContent"></div>
+</div></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, doc, setDoc, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ===== SETUP: Paste your Firebase web app config below. ===== */
+const firebaseConfig = {
+  apiKey: "AIzaSyD73iAgHRBCTtdRB7DriQ7TOVkZ_GQqjs",
+  authDomain: "mfa-global-mart.firebaseapp.com",
+  projectId: "mfa-global-mart",
+  storageBucket: "mfa-global-mart.firebasestorage.app",
+  messagingSenderId: "213443225327",
+  appId: "1:213443225327:web:f33c11eca087cd13885d1a",
+  measurementId: "G-GW7Z9XKELB"
+};
+/* Put your Firebase Authentication user UID here after creating your account. */
+const ADMIN_UIDS = ["dL5nuWN5ScPgf9kI8o90Z8totB42"];
+const WHATSAPP_NUMBER = "8801517834156";
+const CATEGORIES = ["All","Electronics","Fashion","Home & Kitchen","Beauty & Lifestyle","Accessories","Other"];
+let app=null,auth=null,db=null,user=null,products=[],cart=JSON.parse(localStorage.getItem("mfaCart")||"{}"),selectedCategory="All";
+const demoProducts=[
+{id:"demo1",name:"Wireless Bluetooth Earbuds",price:950,category:"Electronics",image:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=700",description:"Compact wireless earbuds for everyday listening."},
+{id:"demo2",name:"Smart Watch",price:1850,category:"Electronics",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700",description:"Smart everyday watch with a modern look."},
+{id:"demo3",name:"Everyday Backpack",price:1250,category:"Fashion",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700",description:"Practical backpack for work, school and travel."},
+{id:"demo4",name:"Home Desk Lamp",price:780,category:"Home & Kitchen",image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=700",description:"Simple desk lamp for your home or office."}
+];
+const configured=()=>firebaseConfig.apiKey!=="PASTE_API_KEY" && firebaseConfig.projectId!=="PASTE_PROJECT_ID";
+if(configured()){app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);onAuthStateChanged(auth,async u=>{user=u;updateAccountButton();if(u)await loadOrders();renderAdmin();});}
+else {document.getElementById("topline").textContent="Preview mode • Connect Firebase to enable customer accounts and live orders";}
+document.getElementById("year").textContent=new Date().getFullYear();
+function money(n){return "৳"+Number(n||0).toLocaleString("en-BD")}
+function safe(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+window.goHome=()=>window.scrollTo({top:0,behavior:"smooth"});
+window.renderProducts=()=>{let term=document.getElementById("search").value.toLowerCase();let list=products.filter(p=>(selectedCategory==="All"||p.category===selectedCategory)&&(`${p.name} ${p.category} ${p.description||""}`).toLowerCase().includes(term));document.getElementById("productCount").textContent=list.length+" products";document.getElementById("products").innerHTML=list.map(p=>`<article class="card"><img src="${safe(p.image||"")}" alt="${safe(p.name)}" onerror="this.src='https://placehold.co/600x400?text=MFA+Global+Mart'"><div class="card-body"><div class="muted">${safe(p.category||"Other")}</div><h3>${safe(p.name)}</h3><div class="price">${money(p.price)}</div><div class="muted">${safe(p.description||"")}</div><div class="card-actions"><button onclick="addToCart('${safe(p.id)}')">Add to Cart</button><button class="secondary" onclick="buyNow('${safe(p.id)}')">Buy</button></div></div></article>`).join("")||"<p>No products found. পণ্য পাওয়া যায়নি।</p>";};
+function renderCategories(){document.getElementById("categories").innerHTML=CATEGORIES.map(c=>`<button class="chip ${selectedCategory===c?"active":""}" onclick="chooseCategory('${c}')">${c}</button>`).join("")}
+window.chooseCategory=c=>{selectedCategory=c;renderCategories();renderProducts()};
+function saveCart(){localStorage.setItem("mfaCart",JSON.stringify(cart));document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+window.addToCart=id=>{cart[id]=(cart[id]||0)+1;saveCart();toast("Added to cart / কার্টে যোগ হয়েছে")};
+window.buyNow=id=>{cart[id]=(cart[id]||0)+1;saveCart();openCart()};
+window.openCart=()=>{let entries=Object.entries(cart).map(([id,q])=>({p:products.find(x=>x.id===id),q})).filter(x=>x.p);let total=entries.reduce((s,x)=>s+x.p.price*x.q,0);showModal("Shopping Cart / শপিং কার্ট",`<div>${entries.map(x=>`<div class="cart-row"><div><b>${safe(x.p.name)}</b><div class="muted">${money(x.p.price)} each</div></div><div class="qty"><button class="secondary" onclick="changeQty('${x.p.id}',-1)">−</button>${x.q}<button class="secondary" onclick="changeQty('${x.p.id}',1)">+</button></div><b>${money(x.p.price*x.q)}</b></div>`).join("")||"<p>Your cart is empty / কার্ট খালি।</p>"}</div><div class="total">Total: ${money(total)}</div><button class="orange" style="width:100%" onclick="checkout()">Checkout / অর্ডার করুন</button>`)}
+window.changeQty=(id,d)=>{cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];saveCart();openCart()};
+window.checkout=()=>{if(!Object.keys(cart).length){toast("Your cart is empty");return}showModal("Checkout / অর্ডার নিশ্চিত করুন",`<div class="notice">আপনার তথ্য দিয়ে অর্ডার সাবমিট করুন। এরপর WhatsApp-এ অর্ডারের বিবরণ পাঠানো হবে।</div><div class="field"><label>Full name / পূর্ণ নাম</label><input id="cName" value="${safe(user?.displayName||"")}"></div><div class="field"><label>Mobile number / মোবাইল</label><input id="cPhone" placeholder="01XXXXXXXXX"></div><div class="field"><label>Delivery address / ঠিকানা</label><textarea id="cAddress" placeholder="House, road, area, district"></textarea></div><div class="field"><label>Payment method / পেমেন্ট</label><select id="cPayment"><option>bKash</option><option>Bank Transfer</option><option>Cash on Delivery</option></select></div><button class="orange" style="width:100%" onclick="submitOrder()">Submit order & WhatsApp</button>`)}
+window.submitOrder=async()=>{let name=document.getElementById("cName").value.trim(),phone=document.getElementById("cPhone").value.trim(),address=document.getElementById("cAddress").value.trim(),payment=document.getElementById("cPayment").value;if(!name||!phone||!address){toast("Please fill all required fields");return}let items=Object.entries(cart).map(([id,q])=>{let p=products.find(x=>x.id===id);return p?{id,name:p.name,price:p.price,quantity:q}:null}).filter(Boolean);let total=items.reduce((s,x)=>s+x.price*x.quantity,0);let order={name,phone,address,payment,items,total,status:"Pending",createdAt:new Date().toISOString(),uid:user?.uid||null};if(db){try{await addDoc(collection(db,"orders"),{...order,createdAt:serverTimestamp()})}catch(e){console.error(e);toast("Could not save order online. WhatsApp can still open.")}}let lines=items.map(x=>`• ${x.name} x${x.quantity} = ${money(x.price*x.quantity)}`).join("\n");let msg=`MFA GLOBAL MART - NEW ORDER\nName: ${name}\nPhone: ${phone}\nAddress: ${address}\nPayment: ${payment}\n\n${lines}\n\nTotal: ${money(total)}`;window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");cart={};saveCart();closeModal();toast("Order prepared. Please send the WhatsApp message.")};
+window.openAccount=()=>{if(user){showModal("My Account / আমার অ্যাকাউন্ট",`<p><b>${safe(user.displayName||"Customer")}</b><br>${safe(user.email)}</p><button onclick="loadOrders();closeModal()">My Orders</button> <button class="secondary" onclick="logout()">Logout</button>`)}else showModal("Login / Register",`<div class="field"><label>Email</label><input id="email" type="email" placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="password" type="password" placeholder="At least 6 characters"></div><div class="field"><label>Full name (for registration)</label><input id="fullName" placeholder="Your name"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button onclick="login()">Login</button><button class="orange" onclick="register()">Create Account</button></div><p class="status">Customer accounts require Firebase setup. Preview mode only shows the store.</p>`)}
+window.login=async()=>{if(!auth){toast("Connect Firebase first — see setup guide");return}try{await signInWithEmailAndPassword(auth,email.value,password.value);closeModal();toast("Logged in")}catch(e){toast(e.message)}};
+window.register=async()=>{if(!auth){toast("Connect Firebase first — see setup guide");return}let name=fullName.value.trim();if(!name){toast("Enter your name");return}try{let cred=await createUserWithEmailAndPassword(auth,email.value,password.value);await updateProfile(cred.user,{displayName:name});user=cred.user;updateAccountButton();closeModal();toast("Account created")}catch(e){toast(e.message)}};
+window.logout=async()=>{if(auth)await signOut(auth);user=null;updateAccountButton();closeModal();toast("Logged out")};
+function updateAccountButton(){document.getElementById("accountBtn").textContent=user?"My Account":"Login"}
+async function loadProducts(){if(db){try{let snap=await getDocs(collection(db,"products"));let live=snap.docs.map(d=>({id:d.id,...d.data()}));products=live.length?live:demoProducts}catch(e){products=demoProducts;console.warn(e)}}else products=demoProducts;renderCategories();renderProducts();saveCart()}
+function showModal(title,html){document.getElementById("modalTitle").textContent=title;document.getElementById("modalContent").innerHTML=html;document.getElementById("modalBack").classList.remove("hidden")}
+window.closeModal=()=>document.getElementById("modalBack").classList.add("hidden");
+window.backdropClose=e=>{if(e.target.id==="modalBack")closeModal()};
+window.toast=msg=>{let t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";t.style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#142b45;color:white;padding:12px 18px;border-radius:9px;z-index:50;max-width:90%;text-align:center";document.body.append(t)}t.textContent=msg;t.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",2800)};
+function renderAdmin(){let yes=user&&ADMIN_UIDS.includes(user.uid);document.getElementById("adminPanel").classList.toggle("hidden",!yes);if(yes)loadAdminOrders()}
+window.saveProduct=async()=>{if(!db||!user||!ADMIN_UIDS.includes(user.uid)){toast("Admin access required");return}let name=pName.value.trim(),price=Number(pPrice.value);if(!name||!price){toast("Enter product name and price");return}try{await addDoc(collection(db,"products"),{name,price,category:pCategory.value||"Other",image:pImage.value,description:pDesc.value,createdAt:serverTimestamp()});toast("Product saved");pName.value=pPrice.value=pCategory.value=pImage.value=pDesc.value="";await loadProducts()}catch(e){toast(e.message)}};
+async function loadAdminOrders(){if(!db)return;try{let s=await getDocs(query(collection(db,"orders"),orderBy("createdAt","desc"),limit(20)));document.getElementById("adminOrders").innerHTML=s.docs.map(d=>{let o=d.data();return `<div class="admin-row"><div><b>${safe(o.name)}</b><div class="muted">${safe(o.phone)} • ${safe(o.payment)}</div></div><div>${money(o.total)}<div class="muted">${safe(o.status)}</div></div><button class="secondary" onclick="toast('Contact customer on WhatsApp: ${safe(o.phone)}')">View</button></div>`}).join("")||"No orders yet."}catch(e){document.getElementById("adminOrders").textContent=e.message}}
+async function loadOrders(){if(!user||!db)return;let box=document.getElementById("myOrders");box.innerHTML="<span class='muted'>Order history is available in your account after sign in.</span>"}
+loadProducts();
+</script>
+</body></html>
